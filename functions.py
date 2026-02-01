@@ -17,7 +17,10 @@ def url_from_html(Parser):
      return Parser.find('link', attrs = {'rel': 'canonical'})['href']
      
 
+<<<<<<< Updated upstream
 
+=======
+>>>>>>> Stashed changes
 def set_info(Fraza: str = '', Wiki: str = None, URL: str = WIKI,
               USE_LOCAL_FILE: bool = False):
     if USE_LOCAL_FILE:
@@ -45,20 +48,34 @@ def set_info(Fraza: str = '', Wiki: str = None, URL: str = WIKI,
         
 def counting(URL):
         soup = html_from_url(URL)
+<<<<<<< Updated upstream
         Fraza = URL.rsplit('/',1)[1]
         text = soup.find(id = 'mw-content-text').text 
         text = re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?", text, flags=re.UNICODE) #to poprawic te chinski trzeba
         words = {}
         if os.path.exists(Fraza + '.json'):
             with open(Fraza + '.json', 'r') as file:
+=======
+        text = soup.find(id = 'mw-content-text').text 
+        text = re.findall(r"[^\W\d_]+(?:'[^\W\d_]+)?", text, flags=re.UNICODE)
+        text = [a.lower() for a in text]
+        words = {}
+        if os.path.exists('word-counts.json'):
+            with open('word-counts.json', 'r') as file:
+>>>>>>> Stashed changes
                 words = json.load(file)
         for i in text:
             if (words.get(i) != None):
                 words[i] += 1
             else:
                 words[i] = 1
+<<<<<<< Updated upstream
         with open(Fraza + '.json', 'w') as file:
             json.dump(words, file)
+=======
+        with open('word-counts.json', 'w') as file:
+            json.dump(words, file, ensure_ascii=False)
+>>>>>>> Stashed changes
 
 def generate_list_of_links(Parser: BeautifulSoup, t):
      sleep(t)
@@ -77,15 +94,24 @@ def generate_list_of_links(Parser: BeautifulSoup, t):
                     and all(word not in i.get('href')for word in not_to_start_with)):
                url = url_from_html(Parser)
                list_of_links.append(url[:url.rfind('/wiki')]+i.get('href')) 
+<<<<<<< Updated upstream
      print(list_of_links, '\n')
      return list_of_links
 ()
+=======
+     return list_of_links
+
+>>>>>>> Stashed changes
 def przeszukanie(URL: str, n: int, visited_links: list, t: float = 0.1):
      if n == 0 or URL in visited_links:
           return None
      elif n > 0:
           for i in generate_list_of_links(html_from_url(URL), t):
                visited_links.append(URL)
+<<<<<<< Updated upstream
+=======
+               counting(URL)
+>>>>>>> Stashed changes
                URL = i
                przeszukanie(URL, n - 1, visited_links, t)
       
